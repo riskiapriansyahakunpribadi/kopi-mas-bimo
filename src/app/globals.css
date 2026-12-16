@@ -1,0 +1,166 @@
+/*
+ * JUDUL: src/app/globals.css sebagai satu file variabel warna, pola dinding bata SVG yang bisa diganti foto Unsplash, aturan kontras WCAG AA, reset tanpa huruf miring, kursor, fokus keyboard, dan gerak berkurang.
+ * BOLEH DIUBAH: Nilai warna di blok :root atau variabel --brick-wall-image bila ingin mengganti latar bata SVG dengan URL foto dinding bata dari Unsplash.
+ * JANGAN DIHAPUS: Variabel --color-*, kelas .bimo-brick-backdrop, aturan .bg-mist .text-brick, font-style: normal, :focus-visible, dan blok @media (prefers-reduced-motion: reduce) (berpengaruh ke tailwind.config.ts dan src/app/layout.tsx).
+ * BERPENGARUH KE: Warna, tekstur dinding bata kiri dan kanan desktop, kontras, serta aksesibilitas keyboard di semua halaman.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* Palet inti: putih, abu terang, arang hangat, kopi tua, dan aksen kuning kunyit */
+  --color-mustard: #e9c23a;
+  --color-mustard-rgb: 233 194 58;
+
+  --color-white: #ffffff;
+  --color-white-rgb: 255 255 255;
+
+  --color-mist: #f1f0ec;
+  --color-mist-rgb: 241 240 236;
+
+  --color-text-primary: #1d1b16;
+  --color-text-primary-rgb: 29 27 22;
+
+  --color-text-secondary: #5e5a50;
+  --color-text-secondary-rgb: 94 90 80;
+
+  --color-espresso: #2a1d14;
+  --color-espresso-rgb: 42 29 20;
+
+  /* Warna bata khusus latar dinding kiri dan kanan serta pemisah bagian */
+  --color-brick: #b5524a;
+  --color-brick-rgb: 181 82 74;
+
+  --color-brick-dark: #9c4640;
+  --color-brick-dark-rgb: 156 70 64;
+
+  --color-mortar: #d9cfc4;
+  --color-mortar-rgb: 217 207 196;
+
+  --color-border: rgba(29, 27, 22, 0.14);
+
+  /*
+   * Pola dinding bata SVG dengan variasi warna halus dan tekstur adukan.
+   * Untuk mengganti ke foto dinding bata dari Unsplash, ubah nilai variabel di bawah menjadi:
+   * url("https://images.unsplash.com/photo-... ?auto=format&fit=crop&w=1600&q=80")
+   */
+  --brick-wall-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'%3E%3Crect width='160' height='80' fill='%23D9CFC4'/%3E%3Crect x='2' y='2' width='76' height='36' rx='1' fill='%23B5524A'/%3E%3Crect x='82' y='2' width='76' height='36' rx='1' fill='%23A64B44'/%3E%3Crect x='-38' y='42' width='76' height='36' rx='1' fill='%239C4640'/%3E%3Crect x='42' y='42' width='76' height='36' rx='1' fill='%23B9564E'/%3E%3Crect x='122' y='42' width='76' height='36' rx='1' fill='%23A14842'/%3E%3Crect x='2' y='2' width='76' height='5' fill='%23FFFFFF' fill-opacity='0.06'/%3E%3Crect x='82' y='33' width='76' height='5' fill='%231D1B16' fill-opacity='0.08'/%3E%3Crect x='42' y='42' width='76' height='5' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3Crect x='122' y='73' width='76' height='5' fill='%231D1B16' fill-opacity='0.08'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    font-family: var(--font-hanken-grotesk), system-ui, sans-serif;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  /* Menjaga aturan merek tanpa teks miring di seluruh elemen */
+  *,
+  *::before,
+  *::after,
+  em,
+  i,
+  cite,
+  dfn,
+  address,
+  blockquote {
+    font-style: normal !important;
+  }
+
+  /* Kursor aktif yang jelas pada seluruh kontrol interaktif */
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  select:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Indikator fokus keyboard terlihat jelas di atas putih, abu terang, dan kuning kunyit */
+  :focus-visible {
+    outline: 2px solid var(--color-espresso);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-mustard);
+    color: var(--color-text-primary);
+  }
+}
+
+@layer components {
+  /* Latar dinding bata merah hanya muncul di layar desktop (>= 1024px) di kiri dan kanan kolom putih */
+  .bimo-brick-backdrop {
+    background-color: var(--color-white);
+  }
+
+  @media (min-width: 1024px) {
+    .bimo-brick-backdrop {
+      background-color: var(--color-brick-dark);
+      background-image: var(--brick-wall-image);
+      background-repeat: repeat;
+      background-size: 160px 80px;
+    }
+  }
+
+  /* Menjaga rasio kontras teks aksen bata di atas permukaan abu terang tetap di atas 4.5 banding 1 */
+  .bg-mist .text-brick {
+    color: var(--color-brick-dark);
+  }
+
+  /* Tautan lompat ke konten utama untuk pengguna keyboard */
+  .bimo-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    background-color: var(--color-espresso);
+    color: var(--color-white);
+    padding: 0.75rem 1.125rem;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: top 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bimo-skip-link:focus {
+    top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
